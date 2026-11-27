@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>UNIT 3 - EAT UP!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--card:#fff;--tx:#1d2a14;--mu:#5f7550;--bg1:#d4f23c;--bg2:#3fbf5a;--bg3:#0e4a32;--ac:#3fbf5a;--ans:#fff6d6;--ansb:#c98a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#14281d;--tx:#fff;--mu:#bfdcb0;--ans:#3a3210;--ansb:#ffd23f}}
+:root[data-theme="dark"]{--card:#14281d;--tx:#fff;--mu:#bfdcb0;--ans:#3a3210;--ansb:#ffd23f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2) 50%,var(--bg3));color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.card{background:var(--card);border-radius:24px;max-width:700px;width:100%;padding:30px 28px;box-sizing:border-box;border-top:10px solid var(--ac);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.cover{text-align:center;padding:60px 28px;background:linear-gradient(135deg,#f3e03a,#4cc24a 50%,#0f6b45);color:#fff;border-top:none}
+.cover h1{font-size:clamp(34px,9vw,58px);line-height:1.08;margin:0 0 34px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.cnt{color:var(--ac);font-size:15px;font-weight:800;margin-bottom:12px}
+.bar{height:8px;background:rgba(128,160,128,.25);border-radius:4px;margin-bottom:24px}.bar i{display:block;height:100%;background:var(--ac);border-radius:4px}
+.s{font-size:clamp(20px,4.5vw,27px);line-height:1.35;margin:0 0 16px;font-weight:600}
+.p{display:inline-block;font-weight:800;color:#fff;background:var(--ac);border-radius:999px;padding:6px 20px;font-size:20px;margin-bottom:24px}
+.a{background:var(--ans);border-left:6px solid var(--ansb);border-radius:12px;padding:14px 16px;font-size:clamp(18px,4vw,22px);margin-bottom:24px;font-weight:600}
+.a[hidden]{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;border-radius:14px;padding:12px 22px;cursor:pointer;border:3px solid var(--ac);background:var(--ac);color:#fff}
+button.g{background:transparent;color:var(--ac)}
+button.w{background:#fff;color:#1f8a3d;border-color:#fff}
+.sum{max-height:70vh;overflow-y:auto;margin:0 0 20px;padding:0;list-style:none}
+.sum li{border-left:6px solid var(--ac);background:rgba(128,160,128,.14);border-radius:10px;padding:10px 14px;margin-bottom:10px;line-height:1.35}
+.sum b{color:var(--ac)}.sum em{display:block;font-style:normal;color:var(--ansb);font-weight:700;margin-top:4px}
+h2{margin:0 0 16px}
+</style></head><body>
+<div class="card" id="c"></div>
+<script>
+const D=[
+["Shortbread is a crumbly Scottish biscuit. It is traditionally shaped in rounds.","which","Shortbread is a crumbly Scottish biscuit, which is traditionally shaped in rounds."],
+["Julia Child was the American chef. She brilliantly introduced French cuisine to the United States.","who","Julia Child was the American chef who brilliantly introduced French cuisine to the United States."],
+["Maple syrup is a sweet Canadian product. Farmers carefully collect it from sugar maple trees.","that","Maple syrup is a sweet Canadian product that farmers carefully collect from sugar maple trees."],
+["Fish and chips is a beloved British takeaway. Locals eat it enthusiastically on Fridays.","which","Fish and chips is a beloved British takeaway, which locals eat enthusiastically on Fridays."],
+["Louisiana is a southern state. Cajun cuisine was born there.","where","Louisiana is a southern state where Cajun cuisine was born."],
+["Thanksgiving is a major holiday in the USA. Families gather around a huge roast turkey then.","when","Thanksgiving is a major holiday in the USA, when families gather around a huge roast turkey."],
+["Gordon Ramsay is a famous chef. His restaurants are internationally praised.","whose","Gordon Ramsay is a famous chef whose restaurants are internationally praised."],
+["Marmite is the salty spread. Many Britons absolutely adore it.","that","Marmite is the salty spread that many Britons absolutely adore."],
+["We need a hearty meal. We can quickly cook it tonight.","something","We need something hearty that we can quickly cook tonight."],
+["Cornwall is a rugged region. The Cornish pasty was invented there.","where","Cornwall is a rugged region where the Cornish pasty was invented."],
+["Marcus Samuelsson cooks Ethiopian-inspired food. He grew up in Sweden.","who","Marcus Samuelsson, who grew up in Sweden, cooks Ethiopian-inspired food."],
+["I met a friendly farmer. He grows organic blueberries in Maine.","who","I met a friendly farmer who grows organic blueberries in Maine."],
+["The Texan pitmaster is giving a talk. His brisket is incredibly tender.","whose","The Texan pitmaster whose brisket is incredibly tender is giving a talk."],
+["Burns Night is a festive evening in January. Scots celebrate poetry with a haggis supper then.","when","Burns Night is a festive evening in January, when Scots celebrate poetry with a haggis supper."],
+["Borough Market is a bustling place in London. You can taste exotic cheeses there.","where","Borough Market is a bustling place in London where you can taste exotic cheeses."],
+["The pavlova is a light dessert. Many Australians proudly claim it as their own.","omit the pronoun","The pavlova is a light dessert many Australians proudly claim as their own."],
+["Clam chowder is a creamy soup. New Englanders proudly serve it in bread bowls.","that","Clam chowder is a creamy soup that New Englanders proudly serve in bread bowls."],
+["Is there a person here? That person can quickly translate this Welsh menu.","anyone","Is there anyone here who can quickly translate this Welsh menu?"]
+];
+const cols=['#2fa84f','#ff7a1a','#e0262d','#8a4cff','#c98a00','#1e8fff'];
+const c=document.getElementById('c');const N=D.length;
+function setC(k){document.documentElement.style.setProperty('--ac',k)}
+function cover(){setC('#2fa84f');c.className='card cover';c.innerHTML='<h1>UNIT 3 - EAT UP!</h1><button class="w" id="st">Start</button>';st.onclick=()=>show(0)}
+function show(i){
+ setC(cols[i%cols.length]);c.className='card';
+ c.innerHTML=`<div class="cnt">${i+1} / ${N}</div><div class="bar"><i style="width:${(i+1)/N*100}%"></i></div>
+ <p class="s">${D[i][0]}</p><div class="p">(${D[i][1]})</div>
+ <div class="a" id="a" hidden>${D[i][2]}</div>
+ <div class="row"><button class="g" id="b">Back</button><button id="r">Show answer</button><button class="g" id="n">${i==N-1?'All answers':'Next'}</button></div>`;
+ b.onclick=()=>i==0?cover():show(i-1);
+ r.onclick=()=>{a.hidden=!a.hidden;r.textContent=a.hidden?'Show answer':'Hide answer'};
+ n.onclick=()=>i==N-1?summary():show(i+1)}
+function summary(){
+ setC('#e0262d');c.className='card';
+ c.innerHTML='<h2>All sentences and answers</h2><ol class="sum">'+D.map(d=>`<li>${d[0]} <b>(${d[1]})</b><em>${d[2]}</em></li>`).join('')+'</ol><div class="row"><button class="g" id="b">Back</button><button id="h">Cover</button></div>';
+ b.onclick=()=>show(N-1);h.onclick=cover}
+cover();
+</script></body></html>
